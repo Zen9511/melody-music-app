@@ -1,0 +1,173 @@
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#10111a">
+
+  <title>Melody - Music Player</title>
+
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+  <header class="topbar">
+    <div class="logo">♫ Melody</div>
+    <button class="profile" onclick="showMessage('Profile coming soon!')">👤</button>
+  </header>
+
+  <main>
+
+    <section class="welcome">
+      <p class="muted">YOUR MUSIC, YOUR WORLD</p>
+      <h1>Feel the music.</h1>
+      <p>Listen anywhere, anytime.</p>
+    </section>
+
+    <!-- ONLINE SEARCH -->
+    <section class="search-section">
+      <div class="search-box">
+        <span>⌕</span>
+        <input
+          id="searchInput"
+          type="search"
+          placeholder="Search songs or artists..."
+          autocomplete="off"
+        >
+        <button id="clearSearch" aria-label="Clear search">×</button>
+      </div>
+
+      <p class="section-label">ONLINE MUSIC</p>
+      <div id="onlineResults" class="online-results">
+        <p class="search-hint">Search songs and artists on Jamendo.</p>
+      </div>
+    </section>
+
+    <!-- RECENTLY PLAYED -->
+    <section class="section">
+      <div class="section-heading">
+        <h2>Recently Played</h2>
+      </div>
+
+      <div id="recentList" class="recent-list">
+        <div class="empty-state">
+          <div class="empty-icon">♫</div>
+          <h3>Your music starts here</h3>
+          <p>Your recently played songs will appear here.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- LOCAL LIBRARY -->
+    <section class="section">
+      <div class="section-heading">
+        <h2>My Library</h2>
+        <button class="text-button" onclick="openImport()">+ Add music</button>
+      </div>
+
+      <input
+        id="musicFiles"
+        type="file"
+        accept="audio/*"
+        multiple
+        hidden
+      >
+
+      <div id="songList" class="song-list">
+        <div class="empty-library">
+          <span>🎧</span>
+          <p>No songs added yet.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAVORITES -->
+    <section class="section">
+      <div class="section-heading">
+        <h2>Favorites</h2>
+      </div>
+
+      <div id="favoritesList" class="song-list">
+        <p class="search-hint">Your favorite songs will appear here.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="feature-card">
+        <div>
+          <span class="tag">MELODY OFFLINE</span>
+          <h3>Your music.<br>Without limits.</h3>
+          <p>Listen to your imported music offline.</p>
+        </div>
+        <div class="feature-icon">♫</div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- MUSIC PLAYER -->
+  <div class="player">
+
+    <div class="player-info">
+
+      <div class="album-cover" id="playerCover">♫</div>
+
+      <div class="track-info">
+        <strong id="playerTitle">Nothing playing</strong>
+        <span id="playerArtist">Choose a song</span>
+      </div>
+
+      <button
+        class="favorite-button"
+        id="favoriteButton"
+        onclick="toggleFavorite()"
+        aria-label="Add to favorites"
+      >♡</button>
+
+    </div>
+
+    <div class="player-controls">
+      <button onclick="previousSong()" aria-label="Previous">⏮</button>
+      <button class="play-button" id="playButton" onclick="togglePlay()">▶</button>
+      <button onclick="nextSong()" aria-label="Next">⏭</button>
+    </div>
+
+    <div class="progress-area">
+      <span id="currentTime">0:00</span>
+      <input type="range" id="progress" min="0" max="100" value="0">
+      <span id="duration">0:00</span>
+    </div>
+
+  </div>
+
+  <!-- BOTTOM NAVIGATION -->
+  <nav class="bottom-nav">
+    <button class="nav-item active" onclick="goHome(this)">
+      <span>⌂</span>Home
+    </button>
+
+    <button class="nav-item" onclick="focusSearch(this)">
+      <span>⌕</span>Search
+    </button>
+
+    <button class="nav-item" onclick="openImport(this)">
+      <span>⇩</span>Import
+    </button>
+
+    <button class="nav-item" onclick="showMessage('Profile coming soon!')">
+      <span>♙</span>Profile
+    </button>
+  </nav>
+
+  <audio id="audioPlayer" preload="metadata"></audio>
+
+  <div id="toast" class="toast"></div>
+
+  <script src="script.js"></script>
+
+</body>
+</html>
+
